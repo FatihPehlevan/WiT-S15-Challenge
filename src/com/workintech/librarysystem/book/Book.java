@@ -8,10 +8,10 @@ import java.util.Objects;
 
 public abstract class Book {
 
-    private long bookID;
+    private final long bookID;
     private final String author;
     private final String name;
-    private double price;
+    private final double price;
     private BookStatus status;
     private final int edition;
     private final LocalDate dateOfPurchase;
@@ -26,6 +26,22 @@ public abstract class Book {
         this.dateOfPurchase = dateOfPurchase;
         this.status = BookStatus.AVAILABLE;
         this.owner = null;
+    }
+
+    public long getBookID() {
+        return bookID;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getEdition() {
+        return edition;
+    }
+
+    public LocalDate getDateOfPurchase() {
+        return dateOfPurchase;
     }
 
     public String getTitle(){
@@ -63,14 +79,6 @@ public abstract class Book {
                 ", dateOfPurchase=" + dateOfPurchase +
                 ", owner=" + owner
         );
-    }
-
-    public void setStatus(BookStatus status) {
-        this.status = status;
-    }
-
-    public void setOwner(Reader owner) {
-        this.owner = owner;
     }
 
     @Override

@@ -7,7 +7,7 @@ import java.util.Set;
 
 public class Reader extends Person{
 
-    Set<Book> books = new HashSet<>();
+    private Set<Book> books = new HashSet<>();
 
     public Reader(String name) {
         super(name);
@@ -22,6 +22,11 @@ public class Reader extends Person{
             System.out.println("Invalid choice.");
             return;
         }
+        if(book.getStatus() == BookStatus.BORROWED) {
+            System.out.println("This book is already borrowed.");
+            return;
+        }
+
         boolean isAdded = books.add(book);
 
         if (isAdded) {
@@ -39,7 +44,11 @@ public class Reader extends Person{
         }
         boolean isRemoved = books.remove(book);
 
-        if (isRemoved) System.out.println(book.getTitle() + " returned.");
+        if (isRemoved) {
+            book.updateStatus(BookStatus.AVAILABLE);
+            book.changeOwner(null);
+            System.out.println(book.getTitle() + " returned.");
+        }
         else System.out.println("The reader didn't borrow " + book.getTitle());
     }
 

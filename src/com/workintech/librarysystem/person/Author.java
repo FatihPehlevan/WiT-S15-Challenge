@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class Author extends Person{
 
-    Set<Book> books = new HashSet<>();
+    private Set<Book> books = new HashSet<>();
 
     public Author(String name) {
         super(name);
