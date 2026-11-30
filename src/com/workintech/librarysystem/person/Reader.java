@@ -1,0 +1,51 @@
+package com.workintech.librarysystem.person;
+
+import com.workintech.librarysystem.book.Book;
+import com.workintech.librarysystem.enums.BookStatus;
+import java.util.HashSet;
+import java.util.Set;
+
+public class Reader extends Person{
+
+    Set<Book> books = new HashSet<>();
+
+    public Reader(String name) {
+        super(name);
+    }
+
+    public void showBooks(){
+        System.out.println(books);
+    }
+
+    public void borrowBook(Book book){
+        if(book == null) {
+            System.out.println("Invalid choice.");
+            return;
+        }
+        boolean isAdded = books.add(book);
+
+        if (isAdded) {
+            book.updateStatus(BookStatus.BORROWED);
+            book.changeOwner(this);
+            System.out.println(book.getTitle() + " borrowed.");
+        }
+        else System.out.println("The reader already has " + book.getTitle());
+    }
+
+    public void returnBook(Book book){
+        if(book == null) {
+            System.out.println("Invalid choice.");
+            return;
+        }
+        boolean isRemoved = books.remove(book);
+
+        if (isRemoved) System.out.println(book.getTitle() + " returned.");
+        else System.out.println("The reader didn't borrow " + book.getTitle());
+    }
+
+
+    @Override
+    public String whoYouAre() {
+        return "I'm a reader.";
+    }
+}

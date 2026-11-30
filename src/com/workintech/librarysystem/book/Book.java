@@ -1,0 +1,87 @@
+package com.workintech.librarysystem.book;
+
+import com.workintech.librarysystem.enums.BookStatus;
+import com.workintech.librarysystem.person.Reader;
+
+import java.time.LocalDate;
+import java.util.Objects;
+
+public abstract class Book {
+
+    private long bookID;
+    private final String author;
+    private final String name;
+    private double price;
+    private BookStatus status;
+    private final int edition;
+    private final LocalDate dateOfPurchase;
+    private Reader owner;
+
+    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
+        this.bookID = bookID;
+        this.author = author;
+        this.name = name;
+        this.price = price;
+        this.edition = edition;
+        this.dateOfPurchase = dateOfPurchase;
+        this.status = BookStatus.AVAILABLE;
+        this.owner = null;
+    }
+
+    public String getTitle(){
+        return name;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void updateStatus(BookStatus status){
+        this.status = status;
+    }
+
+    public void changeOwner(Reader reader){
+        this.owner = reader;
+    }
+
+    public BookStatus getStatus() {
+        return status;
+    }
+
+    public Reader getOwner() {
+        return owner;
+    }
+
+    public void display(){
+        System.out.println(
+                "bookID=" + bookID +
+                ", author='" + author + '\'' +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", status=" + status +
+                ", edition=" + edition +
+                ", dateOfPurchase=" + dateOfPurchase +
+                ", owner=" + owner
+        );
+    }
+
+    public void setStatus(BookStatus status) {
+        this.status = status;
+    }
+
+    public void setOwner(Reader owner) {
+        this.owner = owner;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Book book = (Book) object;
+        return bookID == book.bookID;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(bookID);
+    }
+}
