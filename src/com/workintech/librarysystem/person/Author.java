@@ -8,8 +8,8 @@ public class Author extends Person{
 
     private Set<Book> books = new HashSet<>();
 
-    public Author(String name) {
-        super(name);
+    public Author(long id, String name) {
+        super(id, name);
     }
 
     public void newBook(Book book){

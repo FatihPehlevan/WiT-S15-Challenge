@@ -1,5 +1,6 @@
 package com.workintech.librarysystem.book;
 
+import com.workintech.librarysystem.enums.BookCategory;
 import com.workintech.librarysystem.enums.BookStatus;
 import com.workintech.librarysystem.person.Reader;
 
@@ -16,8 +17,10 @@ public abstract class Book {
     private final int edition;
     private final LocalDate dateOfPurchase;
     private Reader owner;
+    private final BookCategory bookCategory;
 
-    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
+    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase,
+                BookCategory bookCategory) {
         this.bookID = bookID;
         this.author = author;
         this.name = name;
@@ -26,6 +29,7 @@ public abstract class Book {
         this.dateOfPurchase = dateOfPurchase;
         this.status = BookStatus.AVAILABLE;
         this.owner = null;
+        this.bookCategory = bookCategory;
     }
 
     public long getBookID() {
@@ -68,6 +72,10 @@ public abstract class Book {
         return owner;
     }
 
+    public BookCategory getBookCategory() {
+        return bookCategory;
+    }
+
     public void display(){
         System.out.println(
                 "bookID=" + bookID +
@@ -77,8 +85,13 @@ public abstract class Book {
                 ", status=" + status +
                 ", edition=" + edition +
                 ", dateOfPurchase=" + dateOfPurchase +
-                ", owner=" + owner
+                ", owner=" + (owner != null ? owner.getName() : "none")
         );
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 
     @Override

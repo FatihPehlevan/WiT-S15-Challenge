@@ -9,8 +9,8 @@ public class Reader extends Person{
 
     private Set<Book> books = new HashSet<>();
 
-    public Reader(String name) {
-        super(name);
+    public Reader(long id, String name) {
+        super(id, name);
     }
 
     public void showBooks(){
