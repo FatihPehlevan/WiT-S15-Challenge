@@ -2,15 +2,18 @@ package com.workintech.librarysystem.person;
 
 import com.workintech.librarysystem.book.Book;
 import com.workintech.librarysystem.enums.BookStatus;
+import com.workintech.librarysystem.member.MemberRecord;
 import java.util.HashSet;
 import java.util.Set;
 
 public class Reader extends Person{
 
     private Set<Book> books = new HashSet<>();
+    private MemberRecord memberRecord;
 
-    public Reader(long id, String name) {
+    public Reader(long id, String name, MemberRecord memberRecord) {
         super(id, name);
+        this.memberRecord = memberRecord;
     }
 
     public void showBooks(){
@@ -52,6 +55,9 @@ public class Reader extends Person{
         else System.out.println("The reader didn't borrow " + book.getTitle());
     }
 
+    public MemberRecord getMemberRecord() {
+        return memberRecord;
+    }
 
     @Override
     public String whoYouAre() {
