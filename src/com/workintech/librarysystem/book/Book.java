@@ -1,36 +1,28 @@
 package com.workintech.librarysystem.book;
 
 import com.workintech.librarysystem.enums.BookCategory;
-import com.workintech.librarysystem.enums.BookStatus;
-import com.workintech.librarysystem.person.Reader;
-
 import java.time.LocalDate;
 import java.util.Objects;
 
 public abstract class Book {
 
     private final long bookID;
-    private final String author;
-    private final String name;
-    private final double price;
-    private BookStatus status;
-    private final int edition;
+    private String author;
+    private String name;
+    private double price;
+    private int edition;
     private final LocalDate dateOfPurchase;
-    private Reader owner;
-    private final BookCategory bookCategory;
 
-    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase,
-                BookCategory bookCategory) {
+    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
         this.bookID = bookID;
         this.author = author;
         this.name = name;
         this.price = price;
         this.edition = edition;
         this.dateOfPurchase = dateOfPurchase;
-        this.status = BookStatus.AVAILABLE;
-        this.owner = null;
-        this.bookCategory = bookCategory;
     }
+
+    public abstract BookCategory getBookCategory();
 
     public long getBookID() {
         return bookID;
@@ -56,24 +48,20 @@ public abstract class Book {
         return author;
     }
 
-    public void updateStatus(BookStatus status){
-        this.status = status;
+    public void setAuthor(String author) {
+        this.author = author;
     }
 
-    public void changeOwner(Reader reader){
-        this.owner = reader;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public BookStatus getStatus() {
-        return status;
+    public void setPrice(double price) {
+        this.price = price;
     }
 
-    public Reader getOwner() {
-        return owner;
-    }
-
-    public BookCategory getBookCategory() {
-        return bookCategory;
+    public void setEdition(int edition) {
+        this.edition = edition;
     }
 
     public void display(){
@@ -81,11 +69,10 @@ public abstract class Book {
                 "bookID=" + bookID +
                 ", author='" + author + '\'' +
                 ", name='" + name + '\'' +
+                ", category='" + getBookCategory() + '\'' +
                 ", price=" + price +
-                ", status=" + status +
                 ", edition=" + edition +
-                ", dateOfPurchase=" + dateOfPurchase +
-                ", owner=" + (owner != null ? owner.getName() : "none")
+                ", dateOfPurchase=" + dateOfPurchase
         );
     }
 

@@ -7,6 +7,11 @@ import java.time.LocalDate;
 public class Magazine extends Book{
 
     public Magazine(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
-        super(bookID, author, name, price, edition, dateOfPurchase, BookCategory.MAGAZINE);
+        super(bookID, author, name, price, edition, dateOfPurchase);
+    }
+
+    @Override
+    public BookCategory getBookCategory() {
+        return BookCategory.MAGAZINE;
     }
 }
