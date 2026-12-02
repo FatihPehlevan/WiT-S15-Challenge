@@ -48,11 +48,7 @@ public class Library {
     }
 
     public Book findBookById(long id) {
-        Book book = books.get(id);
-        if (book == null) {
-            System.out.println("No book with this id.");
-        }
-        return book;
+        return books.get(id);
     }
 
     public List<Book> findBooksByTitle(String name){
@@ -98,25 +94,18 @@ public class Library {
     }
 
     public Reader findReader(long id){
-        Reader reader = readers.get(id);
-        if (reader == null) {
-            System.out.println("No reader with this id.");
-        }
-        return reader;
+        return readers.get(id);
     }
 
-    boolean addLoan(Loan loan){
-        if (loan == null){
-            return false;
-        }
-        return loans.putIfAbsent(loan.getBook().getBookID(), loan) == null;
+    void addLoan(Loan loan){
+        loans.put(loan.getBook().getBookID(), loan);
     }
 
     Loan removeLoan(long bookID){
         return loans.remove(bookID);
     }
 
-    boolean isAvailable(Book book) {
+    boolean isBookAvailable(Book book) {
         return !loans.containsKey(book.getBookID());
     }
 
