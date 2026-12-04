@@ -2,16 +2,51 @@ package com.workintech.librarysystem.library;
 
 import com.workintech.librarysystem.book.Book;
 import com.workintech.librarysystem.enums.BookCategory;
+import com.workintech.librarysystem.person.Author;
 import com.workintech.librarysystem.person.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class Library {
     private final Map<Long, Book> books = new HashMap<>();
     private final Map<Long, Reader> readers = new HashMap<>();
     private final Map<Long, Loan> loans = new HashMap<>();
+    private long nextBookId = 1;
+    private long nextReaderId = 1;
+    private long nextAuthorId = 1;
+
+    public long generateBookId() {
+        return nextBookId++;
+    }
+
+    public long generateReaderId() {
+        return nextReaderId++;
+    }
+
+    public long generateAuthorId() {
+        return nextAuthorId++;
+    }
+
+    public Author findAuthorByName(String name) {
+        for (Book book : books.values()) {
+            if (book.getAuthor().getName().equalsIgnoreCase(name)) {
+                return book.getAuthor();
+            }
+        }
+        return null;
+    }
+
+    public Set<Author> getAuthors() {
+        Set<Author> authors = new HashSet<>();
+        for (Book book : books.values()) {
+            authors.add(book.getAuthor());
+        }
+        return authors;
+    }
 
     public List<Book> getBooks() {
         return new ArrayList<Book>(books.values());
@@ -34,7 +69,7 @@ public class Library {
         Book existing = books.putIfAbsent(book.getBookID(), book);
         if (existing != null) {
             System.out.println("Not added, id already used.");
-        } else System.out.println("Book added.");
+        } else System.out.println("Book added (ID " + book.getBookID() + ").");
     }
 
     public void removeBook(long id) {
@@ -64,7 +99,7 @@ public class Library {
     public List<Book> findBooksByAuthor(String author){
         List<Book> result = new ArrayList<>();
         for (Book book:books.values()){
-            if (book.getAuthor().equalsIgnoreCase(author)){
+            if (book.getAuthor().getName().equalsIgnoreCase(author)){
                 result.add(book);
             }
         }
@@ -90,7 +125,7 @@ public class Library {
         Reader existing = readers.putIfAbsent(reader.getId(), reader);
         if (existing != null) {
             System.out.println("Not added, id already used.");
-        } else System.out.println("Reader added.");
+        } else System.out.println("Reader added (ID " + reader.getId() + ").");
     }
 
     public Reader findReader(long id){

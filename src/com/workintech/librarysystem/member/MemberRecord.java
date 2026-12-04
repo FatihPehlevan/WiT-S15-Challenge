@@ -34,6 +34,4 @@ public abstract class MemberRecord {
     }
 
     public abstract int getMaxBookLimit();
-
-    public void payBill(){}
 }

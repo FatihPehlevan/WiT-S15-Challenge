@@ -1,19 +1,20 @@
 package com.workintech.librarysystem.book;
 
 import com.workintech.librarysystem.enums.BookCategory;
+import com.workintech.librarysystem.person.Author;
 import java.time.LocalDate;
 import java.util.Objects;
 
 public abstract class Book {
 
     private final long bookID;
-    private String author;
+    private Author author;
     private String name;
     private double price;
     private int edition;
     private final LocalDate dateOfPurchase;
 
-    public Book(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
+    public Book(long bookID, Author author, String name, double price, int edition, LocalDate dateOfPurchase) {
         this.bookID = bookID;
         this.author = author;
         this.name = name;
@@ -44,11 +45,11 @@ public abstract class Book {
         return name;
     }
 
-    public String getAuthor() {
+    public Author getAuthor() {
         return author;
     }
 
-    public void setAuthor(String author) {
+    public void setAuthor(Author author) {
         this.author = author;
     }
 
@@ -67,7 +68,7 @@ public abstract class Book {
     public void display(){
         System.out.println(
                 "bookID=" + bookID +
-                ", author='" + author + '\'' +
+                ", author='" + author.getName() + '\'' +
                 ", name='" + name + '\'' +
                 ", category='" + getBookCategory() + '\'' +
                 ", price=" + price +

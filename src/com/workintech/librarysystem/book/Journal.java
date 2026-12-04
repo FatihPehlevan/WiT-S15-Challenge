@@ -1,12 +1,13 @@
 package com.workintech.librarysystem.book;
 
 import com.workintech.librarysystem.enums.BookCategory;
+import com.workintech.librarysystem.person.Author;
 
 import java.time.LocalDate;
 
 public class Journal extends Book{
 
-    public Journal(long bookID, String author, String name, double price, int edition, LocalDate dateOfPurchase) {
+    public Journal(long bookID, Author author, String name, double price, int edition, LocalDate dateOfPurchase) {
         super(bookID, author, name, price, edition, dateOfPurchase);
     }
 
